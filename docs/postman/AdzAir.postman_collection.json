@@ -1,0 +1,90 @@
+{
+  "info": {
+    "name": "AdzAir API",
+    "_postman_id": "adzair-step-10-collection",
+    "description": "Initial Postman collection for AdzAir scaffolded endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost" },
+    { "key": "zone_slug", "value": "homepage-banner-abc123" },
+    { "key": "click_token", "value": "sample-token" }
+  ],
+  "item": [
+    {
+      "name": "Ad Serving",
+      "item": [
+        {
+          "name": "Serve JS",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/serve.js?zone={{zone_slug}}"
+          }
+        },
+        {
+          "name": "Track Impression",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"campaign_id\": 1,\n  \"ad_creative_id\": 1,\n  \"ad_zone_id\": 1,\n  \"domain_id\": 1\n}" },
+            "url": "{{base_url}}/ads/impression"
+          }
+        },
+        {
+          "name": "Track Click",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/ads/click/{{click_token}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "Create Deposit Checkout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"gateway\": \"stripe\",\n  \"amount\": 100\n}" },
+            "url": "{{base_url}}/billing/deposits/checkout"
+          }
+        },
+        {
+          "name": "Stripe Webhook",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"type\": \"checkout.session.completed\",\n  \"data\": {\n    \"object\": {\n      \"metadata\": {\n        \"reference\": \"PAY-EXAMPLE123\"\n      }\n    }\n  }\n}" },
+            "url": "{{base_url}}/webhooks/payments/stripe"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Overview",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/analytics/overview?from=2026-03-01&to=2026-03-20"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fraud",
+      "item": [
+        {
+          "name": "Admin Fraud Page",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/admin/fraud"
+          }
+        }
+      ]
+    }
+  ]
+}
